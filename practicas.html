@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MethodJR · Prácticas</title>
+<meta name="theme-color" content="#120a1c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#120a1c;--surf:#1d1230;--surf2:#2a1a45;--tx:#f4ecfa;--mut:#b9a6cc;--pur:#8d5fd6;--pink:#ec5aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Georgia,"Times New Roman",serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top a{color:var(--mut);text-decoration:none;font:15px system-ui,sans-serif}
+.langs button{font:14px system-ui,sans-serif;background:none;color:var(--mut);border:1px solid var(--surf2);border-radius:20px;padding:6px 12px;margin-left:4px}
+.langs button[aria-pressed="true"]{background:linear-gradient(135deg,var(--pur),var(--pink));color:#fff;border-color:transparent}
+h1{font-size:32px;line-height:1.2;margin:28px 0 8px}
+.sub{color:var(--mut);margin:0 0 28px}
+h2{font-size:22px;margin:36px 0 12px;color:#f7d9ec}
+details{background:var(--surf);border-radius:14px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p,details ol{margin:0 0 16px;color:#e4d6f0}
+ol{padding-left:22px}
+li{margin:6px 0}
+.ritual{border-left:3px solid var(--pink)}
+.ritual:first-of-type{margin-top:10px}
+.note{margin-top:40px;font-size:14px;color:var(--mut);border-top:1px solid var(--surf2);padding-top:16px}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a id="back" href="index.html"></a>
+    <div class="langs" id="langs"></div>
+  </div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div id="content"></div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+var T = {
+es:{back:"← Volver a la app",title:"Prácticas de sanación",sub:"Movimiento y respiración para cuidar tu cuerpo, tus ancestros, tu niño interior y tus emociones.",
+ body:"Movimientos para cada parte del cuerpo",
+ parts:[["Cabeza y cuello","Inclina la cabeza despacio a un lado y al otro, y dibuja medios círculos al frente. Respira largo y suelta la mandíbula."],
+ ["Hombros y brazos","Sube los hombros hacia las orejas al inhalar y suéltalos al exhalar. Luego abre los brazos como alas, lentamente."],
+ ["Corazón y pecho","Lleva las manos al centro del pecho. Abre el pecho al inhalar y, al exhalar, llévalo hacia delante como un abrazo."],
+ ["Vientre","Con las manos sobre el vientre, dibuja ondas suaves con el torso, como una ola. Siente tu centro."],
+ ["Cadera y espalda baja","Dibuja círculos lentos con la cadera hacia los dos lados. Mantén las rodillas suaves."],
+ ["Piernas y pies","Siente los pies firmes en el suelo, pisa despacio alternando y sacude las piernas para soltar la tensión."]],
+ rituals:[["Integrar y perdonar a los ancestros",["Siéntate cómoda y respira profundo.","Imagina a tus ancestros detrás de ti, una línea de personas que te apoyan.","Agradece la vida que te dieron.","Si hay dolor o conflicto, di en voz baja: «Veo lo que vivieron. Devuelvo lo que no es mío y me quedo con su fuerza y su amor».","Termina abriendo los brazos y llevando las manos al corazón."]],
+ ["Sanar la herida del niño interior",["Recuerda una imagen tuya de cuando eras niño o niña.","Mírale con ternura y pregúntale qué necesita.","Dile: «Estoy aquí, te escucho, ya estás a salvo».","Abraza tu cuerpo con los dos brazos y balancéate suavemente.","Sonríe y respira."]],
+ ["Sanar las emociones",["Ponle nombre a la emoción: miedo, tristeza, rabia, alegría.","Busca en qué parte del cuerpo la sientes.","Envía cinco respiraciones hacia ese lugar.","Dale un movimiento: temblar, empujar el aire o balancearte.","Cierra con tres respiraciones y da las gracias."]]],
+ note:"Estas prácticas son de bienestar y no sustituyen la atención médica ni psicológica. Si algo duele o te abruma, detente y busca apoyo profesional."},
+en:{back:"← Back to the app",title:"Healing practices",sub:"Movement and breath to care for your body, your ancestors, your inner child and your emotions.",
+ body:"Movements for each part of the body",
+ parts:[["Head and neck","Slowly tilt your head from side to side and draw half circles in front. Breathe long and soften your jaw."],
+ ["Shoulders and arms","Lift your shoulders toward your ears as you inhale and drop them as you exhale. Then open your arms slowly like wings."],
+ ["Heart and chest","Bring your hands to the center of your chest. Open the chest as you inhale and, as you exhale, reach forward like an embrace."],
+ ["Belly","With your hands on your belly, draw soft waves with your torso. Feel your center."],
+ ["Hips and lower back","Draw slow circles with your hips in both directions. Keep your knees soft."],
+ ["Legs and feet","Feel your feet firm on the ground, step slowly in turns and shake out your legs to release tension."]],
+ rituals:[["Integrate and forgive your ancestors",["Sit comfortably and breathe deeply.","Imagine your ancestors behind you, a line of people who support you.","Thank them for the life they gave you.","If there is pain or conflict, say quietly: “I see what you lived through. I return what is not mine and keep your strength and your love.”","Finish by opening your arms and bringing your hands to your heart."]],
+ ["Heal the inner child wound",["Recall an image of yourself as a child.","Look at them with tenderness and ask what they need.","Tell them: “I am here, I hear you, you are safe now.”","Hug your body with both arms and rock gently.","Smile and breathe."]],
+ ["Heal your emotions",["Name the emotion: fear, sadness, anger, joy.","Find where you feel it in your body.","Send five breaths to that place.","Give it a movement: tremble, push the air or sway.","Close with three breaths and say thank you."]]],
+ note:"These practices are for wellbeing and do not replace medical or psychological care. If something hurts or overwhelms you, stop and seek professional support."},
+pt:{back:"← Voltar ao app",title:"Práticas de cura",sub:"Movimento e respiração para cuidar do seu corpo, dos seus ancestrais, da sua criança interior e das suas emoções.",
+ body:"Movimentos para cada parte do corpo",
+ parts:[["Cabeça e pescoço","Incline a cabeça devagar de um lado para o outro e desenhe meios círculos à frente. Respire longo e solte a mandíbula."],
+ ["Ombros e braços","Suba os ombros em direção às orelhas ao inspirar e solte ao expirar. Depois abra os braços como asas, lentamente."],
+ ["Coração e peito","Leve as mãos ao centro do peito. Abra o peito ao inspirar e, ao expirar, leve-o para a frente como um abraço."],
+ ["Barriga","Com as mãos na barriga, desenhe ondas suaves com o tronco, como uma onda. Sinta o seu centro."],
+ ["Quadril e lombar","Desenhe círculos lentos com o quadril para os dois lados. Mantenha os joelhos macios."],
+ ["Pernas e pés","Sinta os pés firmes no chão, pise devagar alternando e sacuda as pernas para soltar a tensão."]],
+ rituals:[["Integrar e perdoar os ancestrais",["Sente-se confortavelmente e respire fundo.","Imagine seus ancestrais atrás de você, uma linha de pessoas que o apoiam.","Agradeça a vida que lhe deram.","Se houver dor ou conflito, diga baixinho: “Vejo o que viveram. Devolvo o que não é meu e fico com a sua força e o seu amor.”","Termine abrindo os braços e levando as mãos ao coração."]],
+ ["Curar a ferida da criança interior",["Lembre de uma imagem sua quando era criança.","Olhe para ela com ternura e pergunte o que ela precisa.","Diga: “Estou aqui, eu te escuto, agora você está seguro.”","Abrace o seu corpo com os dois braços e balance suavemente.","Sorria e respire."]],
+ ["Curar as emoções",["Dê nome à emoção: medo, tristeza, raiva, alegria.","Encontre em que parte do corpo você a sente.","Envie cinco respirações para esse lugar.","Dê a ela um movimento: tremer, empurrar o ar ou balançar.","Feche com três respirações e agradeça."]]],
+ note:"Estas práticas são para o bem-estar e não substituem o cuidado médico ou psicológico. Se algo doer ou for demais, pare e procure apoio profissional."},
+ko:{back:"← 앱으로 돌아가기",title:"치유 연습",sub:"움직임과 호흡으로 몸, 조상, 내면아이, 감정을 돌봅니다.",
+ body:"몸의 각 부위를 위한 움직임",
+ parts:[["머리와 목","머리를 천천히 양옆으로 기울이고 앞쪽으로 반원을 그려 보세요. 길게 숨 쉬며 턱의 힘을 풉니다."],
+ ["어깨와 팔","들이마시며 어깨를 귀 쪽으로 올리고, 내쉬며 툭 내려놓습니다. 그다음 팔을 날개처럼 천천히 벌립니다."],
+ ["가슴과 심장","두 손을 가슴 중앙에 얹습니다. 들이마시며 가슴을 열고, 내쉬며 앞으로 안아 주듯 내밉니다."],
+ ["배","손을 배에 얹고 몸통으로 부드러운 파도를 그려 보세요. 나의 중심을 느낍니다."],
+ ["골반과 허리","양쪽으로 골반을 천천히 둥글게 돌립니다. 무릎은 부드럽게 유지합니다."],
+ ["다리와 발","발이 바닥을 단단히 딛는 것을 느끼며 천천히 번갈아 밟고, 다리를 털어 긴장을 풀어 줍니다."]],
+ rituals:[["조상과 화해하고 통합하기",["편안히 앉아 깊게 숨을 쉽니다.","나를 지지하는 조상들이 뒤에 줄지어 서 있다고 상상합니다.","받은 생명에 감사합니다.","아픔이나 갈등이 있다면 조용히 말합니다: “당신들이 겪은 것을 봅니다. 내 것이 아닌 짐은 돌려드리고, 그 힘과 사랑만 간직합니다.”","두 팔을 벌린 뒤 두 손을 가슴으로 가져오며 마칩니다."]],
+ ["내면아이의 상처 치유하기",["어릴 적 내 모습을 하나 떠올립니다.","따뜻한 눈으로 바라보며 무엇이 필요한지 물어봅니다.","말해 줍니다: “내가 여기 있어, 네 말을 듣고 있어, 이제 안전해.”","두 팔로 내 몸을 감싸 안고 부드럽게 흔들립니다.","미소 지으며 숨을 고릅니다."]],
+ ["감정 치유하기",["감정의 이름을 붙입니다: 두려움, 슬픔, 분노, 기쁨.","몸 어디에서 느껴지는지 찾습니다.","그곳으로 다섯 번 숨을 보냅니다.","감정에 움직임을 줍니다: 떨기, 공기를 밀기, 흔들리기.","세 번 숨 쉬며 감사로 마칩니다."]]],
+ note:"이 연습은 웰빙을 위한 것이며 의료나 심리 치료를 대신하지 않습니다. 통증이 있거나 감정이 벅차면 멈추고 전문가의 도움을 받으세요."}
+};
+var NAMES={es:"ES",en:"EN",pt:"PT",ko:"한"};
+function pick(){
+  var q=(location.search.match(/lang=(\w\w)/)||[])[1];
+  var s=null;try{s=localStorage.getItem("mjr-lang")}catch(e){}
+  var n=(navigator.language||"es").slice(0,2);
+  return [q,s,n].find(function(l){return l&&T[l]})||"es";
+}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+function render(l){
+  var t=T[l];document.documentElement.lang=l;
+  try{localStorage.setItem("mjr-lang",l)}catch(e){}
+  document.getElementById("back").textContent=t.back;
+  document.getElementById("title").textContent=t.title;
+  document.getElementById("sub").textContent=t.sub;
+  document.getElementById("note").textContent=t.note;
+  var lg=document.getElementById("langs");lg.textContent="";
+  Object.keys(NAMES).forEach(function(k){
+    var b=el("button",NAMES[k]);b.setAttribute("aria-pressed",k===l);
+    b.onclick=function(){render(k)};lg.appendChild(b);
+  });
+  var c=document.getElementById("content");c.textContent="";
+  c.appendChild(el("h2",t.body));
+  t.parts.forEach(function(p){
+    var d=el("details");d.appendChild(el("summary",p[0]));d.appendChild(el("p",p[1]));c.appendChild(d);
+  });
+  t.rituals.forEach(function(r){
+    var d=el("details","","ritual");d.open=false;
+    d.appendChild(el("summary",r[0]));
+    var ol=el("ol");r[1].forEach(function(s){ol.appendChild(el("li",s))});
+    d.appendChild(ol);c.appendChild(d);
+  });
+}
+render(pick());
+</script>
+</body>
+</html>
