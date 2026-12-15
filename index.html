@@ -180,7 +180,8 @@ function rRoute(){
  var h='<h2>'+L.rt+'</h2><p class="lead">'+L.rtL+'</p>';
  PC.forEach(function(c,i){var id=i+1,p=ph(i),lk=id>1&&!isPro(),d=S.phases.indexOf(id)>=0;
   h+='<div class="card" style="--c:var('+c.c+')"><h3>'+f(L.ph,id)+': '+p.n+' / '+p.s+(d?' ✓':'')+(lk?' <span class="lock">'+L.mem+'</span>':'')+'</h3><p class="mut" style="margin:8px 0"><b>'+L.why+'</b> '+p.why+'</p><ul><li>'+L.pr+p.t+', '+f(L.min,c.min)+'</li><li>'+L.cl+p.cl+'</li></ul><button class="btn'+(lk?" ghost":"")+'" data-play="'+id+'">'+(lk?L.unl:L.st)+'</button></div>';});
- document.getElementById("ruta").innerHTML=h;
+ h+='<div class="card" style="margin-top:20px"><a href="practicas.html" style="display:inline-block;padding:12px 20px;border-radius:999px;background:var(--gold,#9a7b2c);color:#fff;text-decoration:none;font-weight:600">Prácticas de sanación</a></div>';
+document.getElementById("ruta").innerHTML=h;
 }
 function rLog(){
  var h='<h2>'+L.lg+'</h2><p class="lead">'+L.lgL+'</p>';
