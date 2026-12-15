@@ -244,7 +244,7 @@ function rExp(){
  '<details><summary>'+L.lgl+'</summary>'+L.legal.map(function(x){return '<p class="mut"><b>'+x[0]+'.</b> '+x[1]+'</p>'}).join("")+'</details>';
  h+='<h3 style="color:var(--gold);margin-top:24px">Herida del niño interior · Preguntas directas</h3>';
  h+=IC_Q.map(function(x){return '<details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">'+esc(x.q)+'</summary><p class="mut" style="margin-top:10px"><b>Verdad y raíz:</b> '+esc(x.r)+'</p><p style="margin-top:8px"><b>Cómo trabajarlo:</b> '+esc(x.w)+'</p></details>'}).join("");
- document.getElementById("expansion").innerHTML=h;rAn();rCalc(); (function(x){return '<details class="card" 
+ document.getElementById("expansion").innerHTML=h;rAn();rCalc();}
  }function rAn(){
  var c=function(n){return S.ev.filter(function(e){return e[0]===n}).length},n=S.log.length,yn=function(b){return b?L.yes:L.no};
  document.getElementById("an").innerHTML='<p class="mut">'+L.anN+'</p><ul class="mut"><li>'+f(L.a1,c("ob_start"),c("ob_done"))+'</li><li>'+f(L.a2,n,yn(n>=2),yn(n>=3))+'</li><li>'+f(L.a3,c("paywall"))+'</li><li>'+f(L.a4,c("trial")+c("sub"))+(S.at!=null?f(L.a5,S.at):"")+'</li></ul>';
