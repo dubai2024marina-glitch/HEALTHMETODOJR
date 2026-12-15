@@ -175,6 +175,58 @@ function rLog(){
  document.getElementById("bitacora").innerHTML=h;
 }
 function price(m,a){return S.plan==="a"?'AED '+a.toLocaleString(S.lang)+' <small>'+L.py+'</small>':'AED '+m+' <small>'+L.pm+'</small>'}
+var IC_Q = [
+  {
+    q: "¿Por qué te quedas donde te dan migajas solo por no sentir el vacío de estar solo?",
+    r: "Tu sistema aprendió que la soledad se siente como peligro o abandono; cualquier migaja de atención parece mejor que el silencio.",
+    w: "Pon una mano en el pecho 60 segundos, siente el vacío sin huir y escribe qué límite pondrías hoy si no temieras quedarte solo."
+  },
+  {
+    q: "¿Cuántas veces te has traicionado diciendo 'sí' cuando querías gritar 'no' para que no se vayan?",
+    r: "Creíste que complacer era el precio de ser querido. Cada 'sí' falso te aleja de ti y acumula resentimiento.",
+    w: "Elige una petición pequeña esta semana y di 'déjame pensarlo' o 'hoy no puedo' sin inventar excusas largas."
+  },
+  {
+    q: "¿Por qué sientes que si no eres útil, gracioso o perfecto nadie te va a querer?",
+    r: "Aprendiste a condicionar tu valor a un rol. La herida confunde 'ser amado por existir' con 'ganarse el lugar'.",
+    w: "Haz algo hoy sin mostrarlo ni presumirlo y escribe: 'No tengo que rendir para tener derecho a existir'."
+  },
+  {
+    q: "¿Por qué no puedes soltar el control ni un segundo sin sentir que todo se va a derrumbar?",
+    r: "El control es un escudo contra el miedo a que te fallen o te sorprendan. Controlar agota, pero soltar se siente como caer.",
+    w: "Suelta una cosa menor hoy (un plan, un mensaje o una tarea), respira hondo y observa que el mundo sigue ahí."
+  },
+  {
+    q: "¿Por qué te cuesta tanto pedir ayuda y prefieres reventar antes que mostrarte vulnerable?",
+    r: "Posiblemente aprendiste que pedir no servía o te hacía ver débil. Cargar sola/o se volvió tu forma de no depender de nadie.",
+    w: "Pide hoy una ayuda concreta y pequeña a alguien de confianza y nota qué pasa en tu cuerpo al recibirla."
+  },
+  {
+    q: "¿Por qué saboteas lo bueno justo cuando empieza a funcionar?",
+    r: "Lo sano y estable puede sentirse extraño o 'demasiado bueno para ser verdad' cuando tu sistema está entrenado en la tensión o el drama.",
+    w: "Cuando algo vaya bien hoy, quédate 2 minutos sin buscar el 'pero' y anota qué emoción aparece al sentir calma."
+  },
+  {
+    q: "¿Por qué sientes culpa cada vez que descansas o haces algo solo para ti?",
+    r: "Asociaste tu valía con producir y aguantar. Descansar sin 'haber ganado el permiso' dispara culpa antigua.",
+    w: "Descansa 10 minutos sin teléfono ni pendientes y responde a la culpa: 'Descansar me sostiene, no me resta valor'."
+  },
+  {
+    q: "¿Por qué te hablas peor a ti mismo de lo que le hablarías a alguien que odias?",
+    r: "Esa voz dura suele ser la voz de la exigencia o la crítica que escuchaste y que luego internalizaste como 'disciplina'.",
+    w: "Cuando te insultes mentalmente hoy, frena y reescribe la frase como se la dirías a un amigo querido en tu mismo lugar."
+  },
+  {
+    q: "¿Cuántas cosas te estás tragando hoy para 'no hacer problemas' mientras por dentro hierves?",
+    r: "Callar para mantener la paz externa cuesta paz interna. La rabia tragada luego sale como cansancio, frialdad o explosiones.",
+    w: "Escribe en privado lo que hoy te dio rabia y no dijiste; luego decide qué necesitas decir o qué distancia tomar."
+  },
+  {
+    q: "¿Por qué sigues eligiendo el mismo tipo de vínculo con distinta cara esperando otro final?",
+    r: "Lo familiar se siente 'conocido' aunque duela. Repetimos la escena buscando inconscientemente sanarla o que esta vez sí nos elijan.",
+    w: "Anota las 3 señales tempranas que ya viste antes en otras historias y pregúntate qué estás ignorando hoy por costumbre."
+  }
+];
 function rExp(){
  if(!S.ev.some(function(e){return e[0]==="paywall"&&Date.now()-e[1]<3e5}))ev("paywall");
  var left=Math.ceil((S.trialEnd-Date.now())/864e5),st=S.pro?L.sub:left>0?f(L.tr,left):"";
@@ -190,9 +242,8 @@ function rExp(){
  '<details><summary>'+L.an+'</summary><div id="an"></div></details>'+
  '<details><summary>'+L.ca+'</summary><div id="calc"></div></details>'+
  '<details><summary>'+L.lgl+'</summary>'+L.legal.map(function(x){return '<p class="mut"><b>'+x[0]+'.</b> '+x[1]+'</p>'}).join("")+'</details>';
- document.getElementById("expansion").innerHTML=h;rAn();rCalc();
-}
-function rAn(){
+ document.getElementById("expansion").innerHTML=h;rAn();rCalc(); h+='<h3 style="color:var(--gold);margin-top:24px">Herida del niño interior · Preguntas directas</h3>';h+=IC_Q.map(function(x){return '<details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">'+esc(x.q)+'</summary><p class="mut" style="margin-top:10px"><b>Verdad y raíz:</b> '+esc(x.r)+'</p><p style="margin-top:8px"><b>Cómo trabajarlo:</b> '+esc(x.w)+'</p></details>'}).join("");
+ }function rAn(){
  var c=function(n){return S.ev.filter(function(e){return e[0]===n}).length},n=S.log.length,yn=function(b){return b?L.yes:L.no};
  document.getElementById("an").innerHTML='<p class="mut">'+L.anN+'</p><ul class="mut"><li>'+f(L.a1,c("ob_start"),c("ob_done"))+'</li><li>'+f(L.a2,n,yn(n>=2),yn(n>=3))+'</li><li>'+f(L.a3,c("paywall"))+'</li><li>'+f(L.a4,c("trial")+c("sub"))+(S.at!=null?f(L.a5,S.at):"")+'</li></ul>';
 }
