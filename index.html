@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media (prefers-reduced-motion:reduce){.orb{animation:none}}
 </style>
 </head>
-<body> <script src="prac-btn.js" defer></script>
+<body> 
 <main>
 <div class="lang" id="lg"></div>
 <section class="view on" id="inicio"></section>
@@ -258,5 +258,6 @@ setLang(S.lang||(T[nl]?nl:"en"));
 if(!S.done){ev("ob_start");rOb()}
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})</script>
+<script src="prac-btn.js" defer></script>
 </body>
 </html>
