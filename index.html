@@ -44,6 +44,10 @@ main{max-width:720px;margin:0 auto;padding:16px 20px 24px}
 .top{background:var(--surf2);border-color:var(--gold)}
 .entry{border-bottom:1px solid var(--line);padding:12px 0}.entry:last-child{border:0}
 textarea,input[type=number]{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:400 15px var(--sans)}
+.chat-box{width:100%;max-width:480px;margin:18px auto 8px;padding:14px;background:var(--surf);border:1px solid var(--line);border-radius:18px;text-align:left}
+.chat-box textarea{resize:none;min-height:82px;margin:10px 0}
+.chat-response{margin:12px 0 0;padding:12px 14px;border-radius:14px 14px 14px 4px;background:var(--surf2);color:var(--ink);line-height:1.5}
+.chat-label{color:var(--gold);font:700 13px var(--sans);letter-spacing:.04em;text-transform:uppercase}
 .row{display:grid;grid-template-columns:1fr 80px 64px;gap:8px;align-items:center;padding:8px 0}
 details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .big{font:700 38px var(--serif);color:var(--gold)}
@@ -165,7 +169,7 @@ T.ko.icq=[
 ];
 var PC=[{c:"--rose",min:3},{c:"--teal",min:4},{c:"--vio",min:5}],SUG=[2,3,1,3];
 var KEY="metodojr_v3",L=T.es;
-var D={lang:null,done:false,intent:null,remind:2,mood:null,pro:false,trialEnd:0,phases:[],log:[],ev:[],plan:"m",at:null};
+var D={lang:null,done:false,intent:null,remind:2,mood:null,feeling:"",chatReply:"",pro:false,trialEnd:0,phases:[],log:[],ev:[],plan:"m",at:null};
 var S=load();
 function load(){try{var r=localStorage.getItem(KEY);if(r)return Object.assign({},D,JSON.parse(r))}catch(e){}return JSON.parse(JSON.stringify(D))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -255,7 +259,18 @@ function rExp(){
  function rOb(){
  var el=document.getElementById("ob"),h="";
  var langs='<div class="lang">'+document.getElementById("lg").innerHTML+'</div>';
- if(ob===0)h=langs+'<h1>'+L.app+'</h1><p class="lead" style="margin-top:14px">'+L.o0+'</p><button class="btn" data-ob="next">'+L.beg+'</button>';
+ if(ob===0){
+  var chat={
+   es:{hello:"Hola, ¿cómo estás?",ask:"¿Cómo te sientes hoy?",placeholder:"Escribe cómo te sientes...",send:"Responder",crisis:"Gracias por contarme algo tan difícil. Si estás en peligro inmediato, busca ayuda local de emergencias o una persona de confianza ahora mismo.",good:"Me alegra saberlo. Permítete guardar esta sensación con una respiración lenta y una mano sobre el corazón.",sad:"Entiendo. Puedes darle permiso a esa emoción sin juzgarte: inhala suave, exhala lento y recuerda que no tienes que resolverlo todo hoy.",anxious:"Parece que hay tensión o preocupación. Hagamos una pausa: coloca los pies en el suelo, respira 4 segundos y exhala 6 veces.",tired:"Tu cuerpo también pide escucha. Hoy puedes bajar el ritmo un poco y escoger lo esencial, sin exigirte tanto.",angry:"Es válido sentir rabia. Dale un lugar seguro: respira profundo, separa un momento de la situación y expresa lo que necesitas con calma.",generic:"Gracias por compartirlo conmigo. Tu sentir importa. Respira una vez, observa lo que necesitas ahora y dale a tu cuerpo un gesto de cuidado."},
+   en:{hello:"Hello, how are you?",ask:"How do you feel today?",placeholder:"Write how you feel...",send:"Respond",crisis:"Thank you for sharing something this difficult. If you are in immediate danger, contact local emergency services or a trusted person now.",good:"I am glad to hear that. Take a slow breath and keep this feeling close with a hand over your heart.",sad:"I hear you. Give yourself permission to feel it without judgment: inhale softly, exhale slowly, and remember you do not need to solve everything today.",anxious:"It sounds like there is tension or worry. Pause: place your feet on the ground, inhale for 4 seconds and exhale slowly.",tired:"Your body is asking to be heard. Today, slow down and choose what is essential without demanding too much of yourself.",angry:"It is valid to feel angry. Give it a safe place: breathe deeply, step away for a moment, and express what you need calmly.",generic:"Thank you for sharing. Your feelings matter. Take one breath, notice what you need now, and offer your body a gesture of care."},
+   pt:{hello:"Olá, como você está?",ask:"Como você se sente hoje?",placeholder:"Escreva como você se sente...",send:"Responder",crisis:"Obrigado por compartilhar algo tão difícil. Se estiver em perigo imediato, procure ajuda de emergência local ou uma pessoa de confiança agora.",good:"Que bom saber disso. Guarde essa sensação com uma respiração lenta e uma mão sobre o coração.",sad:"Entendo. Permita-se sentir essa emoção sem julgamento: inspire suavemente, expire devagar e lembre-se de que não precisa resolver tudo hoje.",anxious:"Parece haver tensão ou preocupação. Faça uma pausa: apoie os pés no chão, inspire por 4 segundos e expire devagar.",tired:"Seu corpo também está pedindo atenção. Hoje, diminua o ritmo e escolha o essencial sem se cobrar tanto.",angry:"É válido sentir raiva. Dê a ela um lugar seguro: respire fundo, se afaste um momento da situação e expresse o que precisa com calma.",generic:"Obrigado por compartilhar. O que você sente importa. Respire uma vez, observe o que precisa agora e ofereça ao corpo um gesto de cuidado."},
+   ko:{hello:"안녕하세요, 어떠신가요?",ask:"오늘 기분은 어떠신가요?",placeholder:"지금 느끼는 감정을 적어 주세요...",send:"답변",crisis:"이렇게 어려운 이야기를 나눠줘서 감사합니다. 지금 당장 위험하다면 현지 응급기관이나 신뢰할 수 있는 사람에게 즉시 도움을 요청하세요.",good:"그렇게 느끼신다니 기쁩니다. 느린 숨을 한 번 쉬고 가슴 위에 손을 올려 이 감각을 기억해 보세요.",sad:"이 감정을 판단 없이 느껴도 괜찮아요. 부드럽게 들이쉬고 천천히 내쉬며, 오늘 모든 것을 해결할 필요는 없다는 것을 기억해 주세요.",anxious:"긴장이나 걱정이 있는 듯합니다. 발을 바닥에 두고 4초 동안 들이쉬고 천천히 내쉬며 잠시 멈춰 보세요.",tired:"몸도 주의를 요청하고 있습니다. 오늘은 속도를 늦추고 꼭 필요한 일만 선택하며 자신을 너무 몰아붙이지 마세요.",angry:"분노를 느끼는 것은 자연스럽습니다. 깊게 숨 쉬고 잠시 상황에서 물러나 필요한 것을 차분하게 표현해 보세요.",generic:"나눠주셔서 감사합니다. 당신의 감정은 소중합니다. 한 번 숨 쉬고 지금 필요한 것이 무엇인지 살피며 몸을 돌보는 작은 행동을 해 보세요."},
+   ar:{hello:"مرحبًا، كيف حالك؟",ask:"كيف تشعرين اليوم؟",placeholder:"اكتبي كيف تشعرين...",send:"ردّي",crisis:"شكرًا لك على مشاركة أمر صعب بهذا الشكل. إذا كنتِ في خطر مباشر، تواصلي الآن مع خدمات الطوارئ المحلية أو شخص موثوق.",good:"يسعدني أن تسمع ذلك. خذي نفسًا بطيئًا وحافظي على هذا الشعور بيدك فوق قلبك.",sad:"أسمعك. امنحي نفسك الإذن بالشعور دون حكم: استنشقي بلطف وزفري ببطء، وتذكري ألا يلزمك حل كل شيء اليوم.",anxious:"يبدو أن هناك توترًا أو قلقًا. توقفي قليلًا: ضعي قدميك على الأرض، استنشقي لمدة 4 ثوانٍ ثم زفري ببطء.",tired:"جسدك يطلب أيضًا الاهتمام. خففي سرعتك اليوم واخترتي الأمور الأساسية دون الضغط على نفسك كثيرًا.",angry:"من الطبيعي أن تشعري بالغضب. امنحيه مساحة آمنة: تنفسي بعمق، ابتعدي للحظة عن الموقف، وتعبي عن حاجتك بهدوء.",generic:"شكرًا لمشاركتك. مشاعرك مهمة. خذي نفسًا واحدًا، راقبي ما تحتاجينه الآن، وامنحي جسدك لفتة رعاية."}
+  }[S.lang||"es"];
+  h=langs+'<h1>'+L.app+'</h1><p class="lead" style="margin-top:14px">'+L.o0+'</p>';
+  h+='<div class="chat-box"><div class="chat-label">'+chat.hello+'</div><p style="margin:6px 0 2px">'+chat.ask+'</p><textarea id="feelingText" rows="3" maxlength="500" placeholder="'+chat.placeholder+'" aria-label="'+chat.ask+'">'+esc(S.feeling)+'</textarea><button class="btn" data-chat="send">'+chat.send+'</button><div id="chatResponse">'+(S.chatReply?'<div class="chat-response">'+esc(S.chatReply)+'</div>':"")+'</div></div>';
+  h+='<button class="btn" data-ob="next">'+L.beg+'</button>';
+ }
  if(ob===1)h='<h2>'+L.o1+'</h2><div class="chips" style="justify-content:center">'+[2,0,1,3].map(function(i){return '<button class="chip'+(S.intent===i?" on":"")+'" data-intent="'+i+'">'+L.mo[i]+'</button>'}).join("")+'</div><button class="btn" data-ob="next">'+L.cont+'</button>';
  if(ob===2)h='<h2>'+L.o2+'</h2><p class="lead">'+L.o2L+'</p><div class="chips" style="justify-content:center">'+L.rm.map(function(m,i){return '<button class="chip'+(S.remind===i?" on":"")+'" data-remind="'+i+'">'+m+'</button>'}).join("")+'</div><button class="btn" data-ob="next">'+L.ent+'</button>';
  el.innerHTML=h+'<p class="mut" style="margin-top:18px">'+f(L.of,ob+1)+'</p>';el.className="ov on";
@@ -283,6 +298,34 @@ function rExp(){
  var x;
  if(x=e.target.closest("[data-lang]"))return setLang(x.dataset.lang);
  if(x=e.target.closest("[data-go]"))return go(x.dataset.go);
+ if(x=e.target.closest("[data-chat]")){
+  var input=document.getElementById("feelingText"),text=(input?input.value:"").trim();
+  if(!text)return input&&input.focus();
+  var n=(S.lang||"es").toLowerCase();
+  var c={
+   es:{crisis:"Gracias por contarme algo tan difícil. Si estás en peligro inmediato, busca ayuda local de emergencias o una persona de confianza ahora mismo.",good:"Me alegra saberlo. Permítete guardar esta sensación con una respiración lenta y una mano sobre el corazón.",sad:"Entiendo. Puedes darle permiso a esa emoción sin juzgarte: inhala suave, exhala lento y recuerda que no tienes que resolverlo todo hoy.",anxious:"Parece que hay tensión o preocupación. Coloca los pies en el suelo, respira 4 segundos y exhala 6 veces.",tired:"Tu cuerpo también pide escucha. Hoy puedes bajar el ritmo y escoger lo esencial, sin exigirte tanto.",angry:"Es válido sentir rabia. Respira profundo, separa un momento de la situación y expresa lo que necesitas con calma.",generic:"Gracias por compartirlo conmigo. Tu sentir importa. Respira una vez, observa lo que necesitas ahora y dale a tu cuerpo un gesto de cuidado."},
+   en:{crisis:"Thank you for sharing something this difficult. If you are in immediate danger, contact local emergency services or a trusted person now.",good:"I am glad to hear that. Take a slow breath and keep this feeling close with a hand over your heart.",sad:"I hear you. Give yourself permission to feel it without judgment, breathe slowly, and remember you do not need to solve everything today.",anxious:"It sounds like there is tension or worry. Place your feet on the ground, inhale for 4 seconds and exhale slowly.",tired:"Your body is asking to be heard. Slow down today and choose what is essential without demanding too much of yourself.",angry:"It is valid to feel angry. Breathe deeply, step away for a moment, and express what you need calmly.",generic:"Thank you for sharing. Your feelings matter. Take one breath, notice what you need now, and offer your body a gesture of care."},
+   pt:{crisis:"Obrigado por compartilhar algo tão difícil. Se estiver em perigo imediato, procure ajuda de emergência local ou uma pessoa de confiança agora.",good:"Que bom saber disso. Guarde essa sensação com uma respiração lenta e uma mão sobre o coração.",sad:"Entendo. Permita-se sentir essa emoção sem julgamento, respire devagar e lembre-se de que não precisa resolver tudo hoje.",anxious:"Parece haver tensão ou preocupação. Apoie os pés no chão, inspire por 4 segundos e expire devagar.",tired:"Seu corpo está pedindo atenção. Hoje, diminua o ritmo e escolha o essencial sem se cobrar tanto.",angry:"É válido sentir raiva. Respire fundo, se afaste um momento da situação e expresse o que precisa com calma.",generic:"Obrigado por compartilhar. O que você sente importa. Respire uma vez, observe o que precisa agora e ofereça ao corpo um gesto de cuidado."},
+   ko:{crisis:"이렇게 어려운 이야기를 나눠줘서 감사합니다. 지금 당장 위험하다면 현지 응급기관이나 신뢰할 수 있는 사람에게 즉시 도움을 요청하세요.",good:"그렇게 느끼신다니 기쁩니다. 느린 숨을 쉬고 가슴 위에 손을 올려 이 감각을 기억해 보세요.",sad:"이 감정을 판단 없이 느껴도 괜찮아요. 천천히 숨 쉬며 오늘 모든 것을 해결할 필요는 없다는 것을 기억해 주세요.",anxious:"긴장이나 걱정이 있는 듯합니다. 발을 바닥에 두고 4초 들이쉬고 천천히 내쉬며 잠시 멈춰 보세요.",tired:"몸도 주의를 요청하고 있습니다. 오늘은 속도를 늦추고 꼭 필요한 일만 선택하세요.",angry:"분노를 느끼는 것은 자연스럽습니다. 깊게 숨 쉬고 잠시 상황에서 물러나 필요한 것을 차분하게 표현해 보세요.",generic:"나눠주셔서 감사합니다. 당신의 감정은 소중합니다. 한 번 숨 쉬고 지금 필요한 것이 무엇인지 살피며 몸을 돌보세요."},
+   ar:{crisis:"شكرًا لمشاركتك أمرًا صعبًا بهذا الشكل. إذا كنتِ في خطر مباشر، تواصلي الآن مع الطوارئ المحلية أو شخص موثوق.",good:"يسعدني أن تسمع ذلك. خذي نفسًا بطيئًا وحافظي على هذا الشعور بيدك فوق قلبك.",sad:"أسمعك. امنحي نفسك الإذن بالشعور دون حكم، تنفسي ببطء، وتذكري ألا يلزمك حل كل شيء اليوم.",anxious:"يبدو أن هناك توترًا أو قلقًا. ضعي قدميك على الأرض، استنشقي 4 ثوانٍ ثم زفري ببطء.",tired:"جسدك يطلب الاهتمام. خففي سرعتك اليوم واخترتي الأمور الأساسية دون الضغط على نفسك كثيرًا.",angry:"من الطبيعي أن تشعري بالغضب. تنفسي بعمق، ابتعدي للحظة عن الموقف، وتعبي عن حاجتك بهدوء.",generic:"شكرًا لمشاركتك. مشاعرك مهمة. خذي نفسًا واحدًا، راقبي ما تحتاجينه الآن، وامنحي جسدك لفتة رعاية."}
+  }[n]||null;
+  if(!c)c={
+   crisis:"Thank you for sharing something this difficult. If you are in immediate danger, contact local emergency services or a trusted person now.",
+   good:"I am glad to hear that. Take a slow breath and keep this feeling close.",sad:"I hear you. Give yourself permission to feel it without judgment and breathe slowly.",anxious:"It sounds like there is tension or worry. Place your feet on the ground and breathe slowly.",tired:"Your body is asking to be heard. Slow down and choose what is essential.",angry:"It is valid to feel angry. Breathe deeply and express what you need calmly.",generic:"Thank you for sharing. Your feelings matter. Take one breath and offer your body a gesture of care."
+  };
+  var t=text.toLowerCase();
+  var crisis=/suicid|matarme|no quiero vivir|quiero morir|kill myself|want to die|خطر|انتحار|morrer|me matar|살고 싶지|죽고 싶/.test(t);
+  var good=/bien|feliz|content|alegr|energ|great|happy|good|bem|feliz|bem|jó|기분 좋아|행복|좋아|سعيد|بخير|جيد/.test(t);
+  var sad=/trist|mal|llor|dolor|empty|sad|depressed|pena|ansiedad|낙심|슬프|우울|حزين|تعيس/.test(t);
+  var anxious=/ansios|ansiedad|nervios|preocup|panic|anx|worried|preocupad|nerv|긴장|불안|걱정|قلق|متوتر/.test(t);
+  var tired=/cansad|agotad|sin energ|tired|exhaust|cansad|fatig|피곤|지쳤|متعب|مرهق/.test(t);
+  var angry=/rabia|enojo|furia|molest|anger|angry|furious|raiva|bravo|화나|분노|غاضب|زعلان/.test(t);
+  var reply=crisis?c.crisis:good?c.good:sad?c.sad:anxious?c.anxious:tired?c.tired:angry?c.angry:c.generic;
+  S.feeling=text;S.chatReply=reply;save();
+  document.getElementById("chatResponse").innerHTML='<div class="chat-response">'+esc(reply)+'</div>';
+  ev("chat");
+  return;
+ }
  if(x=e.target.closest("[data-mood]")){S.mood=+x.dataset.mood;save();return rHome()}
  if(x=e.target.closest("[data-play]"))return play(+x.dataset.play);
  if(x=e.target.closest("[data-plan]")){S.plan=x.dataset.plan;save();return rExp()}
